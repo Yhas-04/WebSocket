@@ -1,17 +1,4 @@
-# TechCorp — Sistema Empresarial com WebSocket
-
-## Como rodar
-
-npm install
-node server.js
-
-Abre o navegador em http://localhost:3000
-
 Usuários: user1, user2, user3 — senha: 123
-
----
-
-## O que o sistema faz
 
 Simula o sistema interno de uma empresa com:
 - Kanban de tarefas
