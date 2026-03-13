@@ -1,0 +1,21 @@
+{
+  "tarefas": [
+    {"id":1,"titulo":"Tarefa 1","responsavel":"user1","coluna":"todo","prioridade":"alta"},
+    {"id":2,"titulo":"Tarefa 2","responsavel":"user2","coluna":"doing","prioridade":"media"},
+    {"id":3,"titulo":"Tarefa 3","responsavel":"user3","coluna":"done","prioridade":"baixa"}
+  ],
+  "chamados": [
+    {"id":1,"titulo":"Chamado 1","descricao":"Descricao do chamado 1","prioridade":"alta","solicitante":"user2","atendente":"user3","status":"aberto"},
+    {"id":2,"titulo":"Chamado 2","descricao":"Descricao do chamado 2","prioridade":"media","solicitante":"user1","atendente":null,"status":"em_atendimento"}
+  ],
+  "pedidos": [
+    {"id":"PED-001","cliente":"Cliente 1","produto":"Produto 1","qtd":2,"valor":100,"status":"recebido"},
+    {"id":"PED-002","cliente":"Cliente 2","produto":"Produto 2","qtd":1,"valor":200,"status":"processando"},
+    {"id":"PED-003","cliente":"Cliente 3","produto":"Produto 3","qtd":5,"valor":300,"status":"entregue"}
+  ],
+  "mensagens": [
+    {"id":1,"de":"user1","texto":"Mensagem teste 1","sala":"geral","hora":""},
+    {"id":2,"de":"user2","texto":"Mensagem teste 2","sala":"geral","hora":""},
+    {"id":3,"de":"user3","texto":"Mensagem teste 3","sala":"ti","hora":""}
+  ]
+}

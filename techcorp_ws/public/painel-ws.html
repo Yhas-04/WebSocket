@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<title>Empresa_WebSocket — Painel</title>
+<link rel="stylesheet" href="css/style.css"/>
+<style>
+  .painel-body { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+  .painel-header { margin-bottom: 20px; }
+  .painel-header h1 { font-size: 18px; color: #fff; margin-bottom: 3px; }
+  .painel-header p  { font-size: 12px; color: #555; }
+  .painel-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .painel-nav a {
+    padding: 5px 14px; border: 1px solid #2a2a2a; border-radius: 3px;
+    color: #555; text-decoration: none; font-size: 12px; transition: .15s;
+  }
+  .painel-nav a:hover  { color: #bbb; border-color: #555; }
+  .painel-nav a.active { color: #7c9efc; border-color: #7c9efc; background: #0d1f3c; }
+  .ws-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #0a1f3c; border: 1px solid #7c9efc44;
+    color: #7c9efc; font-size: 11px; padding: 4px 12px;
+    border-radius: 3px; margin-bottom: 16px;
+  }
+  .info-row { display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; margin-bottom: 16px; }
+  .info-chip {
+    background: #161616; border: 1px solid #2a2a2a;
+    padding: 4px 12px; border-radius: 3px; color: #555;
+  }
+  .info-chip.green { border-color: #27ae6044; color: #27ae60; }
+</style>
+</head>
+<body class="painel-body">
+
+<div class="painel-header">
+  <h1>Empresa_<span style="color:#7c9efc">WebSocket</span> — Painel em Tempo Real</h1>
+  <p>Atualização via WebSocket — conexão persistente, server push instantâneo</p>
+</div>
+
+<nav class="painel-nav">
+  <a href="/">Login</a>
+  <a href="/app">App Principal</a>
+  <a href="/painel" class="active">Painel WS</a>
+</nav>
+
+<div class="ws-badge">WebSocket — conexão persistente bidirecional</div>
+
+<div class="status-bar">
+  <div class="dot" id="dot"></div>
+  <span id="status-txt">aguardando...</span>
+  <span style="margin-left:auto; font-size:11px; color:#444" id="ultima-att"></span>
+</div>
+
+<div class="info-row" style="margin-top:10px">
+  <span class="info-chip green" id="online-count">— online</span>
+  <span class="info-chip"       id="total-items">—</span>
+  <span class="info-chip">server push instantâneo</span>
+  <span class="info-chip">reconexão automática</span>
+</div>
+
+<div class="card">
+  <div class="card-title">Tarefas</div>
+  <div id="d-tarefas">carregando...</div>
+</div>
+<div class="card">
+  <div class="card-title">Chamados TI</div>
+  <div id="d-chamados">carregando...</div>
+</div>
+<div class="card">
+  <div class="card-title">Pedidos</div>
+  <div id="d-pedidos">carregando...</div>
+</div>
+
+<script src="js/render.js"></script>
+<script src="js/painel-ws.js"></script>
+</body>
+</html>

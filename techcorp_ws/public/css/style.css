@@ -1,0 +1,147 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:monospace;background:#111;color:#ddd;font-size:14px}
+
+/* ── Layout ── */
+.app-layout{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:200px;min-width:200px;background:#0d0d0d;border-right:1px solid #222;display:flex;flex-direction:column;padding:0}
+.sidebar-logo{padding:18px 16px 12px;font-size:15px;color:#fff;border-bottom:1px solid #1e1e1e;letter-spacing:.5px}
+.sidebar-logo span{color:#7c9efc}
+.sidebar-nav{flex:1;overflow-y:auto;padding:8px 0}
+.sidebar-nav a{display:flex;align-items:center;gap:8px;padding:9px 16px;color:#666;text-decoration:none;font-size:12px;transition:.15s;border-left:2px solid transparent}
+.sidebar-nav a:hover{color:#bbb;background:#141414}
+.sidebar-nav a.active{color:#7c9efc;border-left-color:#7c9efc;background:#0d1f3c}
+.sidebar-footer{padding:12px 16px;border-top:1px solid #1e1e1e;font-size:11px;color:#444}
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.topbar{height:44px;min-height:44px;background:#0d0d0d;border-bottom:1px solid #222;display:flex;align-items:center;padding:0 20px;gap:12px}
+.topbar-title{font-size:13px;color:#aaa;flex:1}
+.content{flex:1;overflow-y:auto;padding:20px}
+
+/* ── Cards ── */
+.card{background:#161616;border:1px solid #2a2a2a;border-radius:4px;padding:16px;margin-bottom:14px}
+.card-title{font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px}
+
+/* ── Botões ── */
+.btn{padding:6px 14px;border:1px solid #555;background:#1e1e1e;color:#ccc;font-family:monospace;font-size:13px;cursor:pointer;border-radius:3px;transition:.15s}
+.btn:hover{background:#2a2a2a;color:#fff}
+.btn-primary{border-color:#7c9efc;color:#7c9efc}
+.btn-primary:hover{background:#7c9efc;color:#111}
+.btn-danger{border-color:#c0392b;color:#c0392b}
+.btn-danger:hover{background:#c0392b;color:#fff}
+.btn-success{border-color:#27ae60;color:#27ae60}
+.btn-success:hover{background:#27ae60;color:#111}
+.btn-sm{padding:3px 8px;font-size:12px}
+
+/* ── Form ── */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,select,textarea{background:#1a1a1a;border:1px solid #333;color:#ddd;font-family:monospace;font-size:13px;padding:6px 10px;border-radius:3px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#7c9efc}
+select option{background:#1a1a1a}
+textarea{resize:vertical;min-height:60px}
+
+/* ── Tabela ── */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:7px 10px;font-size:11px;color:#555;text-transform:uppercase;border-bottom:1px solid #2a2a2a}
+td{padding:8px 10px;border-bottom:1px solid #1e1e1e;vertical-align:middle}
+tr:hover td{background:#1a1a1a}
+
+/* ── Badges ── */
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px}
+.b-alta        {background:#3d1515;color:#e74c3c;border:1px solid #e74c3c44}
+.b-media       {background:#3d2f0a;color:#f39c12;border:1px solid #f39c1244}
+.b-baixa       {background:#0f2d1a;color:#27ae60;border:1px solid #27ae6044}
+.b-todo        {background:#222;color:#888;border:1px solid #44444444}
+.b-doing       {background:#3d2f0a;color:#f39c12;border:1px solid #f39c1244}
+.b-done        {background:#0f2d1a;color:#27ae60;border:1px solid #27ae6044}
+.b-aberto      {background:#3d1515;color:#e74c3c;border:1px solid #e74c3c44}
+.b-em_atendimento{background:#3d2f0a;color:#f39c12;border:1px solid #f39c1244}
+.b-resolvido   {background:#0f2d1a;color:#27ae60;border:1px solid #27ae6044}
+.b-recebido    {background:#0a1a2d;color:#3498db;border:1px solid #3498db44}
+.b-processando {background:#3d2f0a;color:#f39c12;border:1px solid #f39c1244}
+.b-enviado     {background:#1a0a2d;color:#9b59b6;border:1px solid #9b59b644}
+.b-entregue    {background:#0f2d1a;color:#27ae60;border:1px solid #27ae6044}
+.b-cancelado   {background:#222;color:#666;border:1px solid #44444444}
+
+/* ── Status bar ── */
+.status-bar{display:flex;align-items:center;gap:8px;font-size:12px;color:#555;margin-bottom:14px}
+.dot{width:8px;height:8px;border-radius:50%;background:#c0392b;transition:.3s;flex-shrink:0}
+.dot.on{background:#27ae60}
+.dot.warn{background:#f39c12}
+
+/* ── Kanban ── */
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.k-col{background:#0d0d0d;border:1px solid #222;border-radius:4px;padding:10px;min-height:180px}
+.k-col-hdr{font-size:11px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:10px;display:flex;justify-content:space-between}
+.k-todo  .k-col-hdr{color:#888}
+.k-doing .k-col-hdr{color:#f39c12}
+.k-done  .k-col-hdr{color:#27ae60}
+.task-card{background:#161616;border:1px solid #2a2a2a;border-radius:3px;padding:8px 10px;margin-bottom:6px}
+.task-title{font-size:13px;color:#ccc;margin-bottom:3px}
+.task-meta{font-size:11px;color:#555;margin-bottom:6px}
+.task-btns{display:flex;gap:4px;flex-wrap:wrap}
+
+/* ── Chat ── */
+.chat-wrap{display:flex;gap:12px;height:360px}
+.chat-salas{width:120px;flex-shrink:0}
+.sala-btn{display:block;width:100%;text-align:left;padding:7px 10px;background:#0d0d0d;border:1px solid #222;color:#666;font-family:monospace;font-size:12px;cursor:pointer;margin-bottom:4px;border-radius:3px}
+.sala-btn.active{border-color:#7c9efc;color:#7c9efc;background:#0d1f3c}
+.chat-box{flex:1;display:flex;flex-direction:column;background:#0d0d0d;border:1px solid #222;border-radius:4px}
+.chat-msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:4px}
+.chat-msg{font-size:12px;line-height:1.5}
+.chat-msg .who{color:#7c9efc}
+.chat-msg .hora{color:#444;font-size:11px;margin-left:6px}
+.chat-input{display:flex;gap:6px;padding:8px;border-top:1px solid #222}
+.chat-input input{flex:1}
+
+/* ── Vendas chart ── */
+.chart-wrap{height:200px;position:relative;margin-top:8px}
+.bar-chart{display:flex;align-items:flex-end;gap:2px;height:160px;padding:0 4px}
+.bar{flex:1;background:#7c9efc22;border:1px solid #7c9efc44;border-radius:2px 2px 0 0;transition:height .4s;cursor:default;position:relative}
+.bar.active{background:#7c9efc55;border-color:#7c9efc}
+.bar-labels{display:flex;gap:2px;margin-top:4px}
+.bar-label{flex:1;text-align:center;font-size:9px;color:#444;overflow:hidden}
+.vendas-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat-card{background:#0d0d0d;border:1px solid #222;border-radius:4px;padding:12px}
+.stat-val{font-size:20px;color:#7c9efc;margin-bottom:2px}
+.stat-lbl{font-size:11px;color:#555}
+
+/* ── Log ── */
+.log-entry{font-size:12px;padding:4px 8px;border-bottom:1px solid #1a1a1a;display:flex;gap:8px}
+.log-hora{color:#444;min-width:60px}
+.log-tipo{min-width:70px;font-size:11px}
+.log-tipo.conexao{color:#3498db}
+.log-tipo.auth{color:#9b59b6}
+.log-tipo.acao{color:#27ae60}
+.log-msg{color:#888;flex:1}
+.log-user{color:#7c9efc;font-size:11px;min-width:60px;text-align:right}
+
+/* ── Comparar ── */
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare-box{background:#0d0d0d;border:1px solid #222;border-radius:4px;padding:14px}
+.compare-title{font-size:12px;color:#aaa;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.metric{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #1a1a1a}
+.metric span:last-child{color:#7c9efc}
+.strategy-tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:3px}
+.tag-polling{background:#0a1a2d;color:#3498db;border:1px solid #3498db44}
+.tag-long   {background:#1a0a2d;color:#9b59b6;border:1px solid #9b59b644}
+.tag-ws     {background:#0f2d1a;color:#27ae60;border:1px solid #27ae6044}
+
+/* ── Login page ── */
+.login-wrap{display:flex;align-items:center;justify-content:center;height:100vh;background:#111}
+.login-box{background:#161616;border:1px solid #2a2a2a;border-radius:6px;padding:32px;width:320px}
+.login-title{font-size:16px;color:#fff;margin-bottom:4px}
+.login-sub{font-size:12px;color:#555;margin-bottom:24px}
+.login-box label{display:block;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
+.login-box input{width:100%;margin-bottom:14px}
+.login-box .btn{width:100%}
+.login-hint{font-size:11px;color:#444;margin-top:14px;text-align:center}
+.msg-err{color:#e74c3c;font-size:12px;margin-top:8px;min-height:16px}
+
+/* ── Online badge ── */
+.online-badge{background:#0f2d1a;color:#27ae60;border:1px solid #27ae6044;font-size:11px;padding:2px 8px;border-radius:3px}
+
+/* ── Painel pages (polling/long/ws) ── */
+.painel-body{padding:20px}
+.painel-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.painel-nav a{padding:5px 12px;border:1px solid #333;border-radius:3px;color:#666;text-decoration:none;font-size:12px;transition:.15s}
+.painel-nav a:hover{border-color:#7c9efc;color:#7c9efc}
+.painel-nav a.active{border-color:#7c9efc;color:#7c9efc;background:#0d1f3c}

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<title>Empresa_WebSocket</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">Empresa_<span>WebSocket</span></div>
+    <nav class="sidebar-nav">
+      <a href="#" onclick="aba('kanban')"   id="nav-kanban"   class="active">Kanban</a>
+      <a href="#" onclick="aba('chamados')" id="nav-chamados">Chamados TI</a>
+      <a href="#" onclick="aba('pedidos')"  id="nav-pedidos">Pedidos</a>
+      <a href="#" onclick="aba('chat')"    id="nav-chat">Chat</a>
+      <a href="#" onclick="aba('vendas')"  id="nav-vendas">Vendas</a>
+      <a href="#" onclick="aba('logs')"    id="nav-logs">Logs</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div id="sf-nome">—</div>
+      <div id="sf-cargo" style="color:#333;font-size:10px">—</div>
+      <div id="sf-online" style="margin-top:6px"></div>
+      <button class="btn btn-sm btn-danger" style="margin-top:8px;width:100%" onclick="sair()">Sair</button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-titulo">Kanban</div>
+      <div class="dot" id="ws-dot" title="WebSocket"></div>
+      <span id="ws-txt" style="font-size:11px;color:#444">desconectado</span>
+    </div>
+    <div class="content">
+
+      <!-- KANBAN -->
+      <div id="aba-kanban">
+        <div class="card">
+          <div class="card-title">Nova Tarefa</div>
+          <div class="row">
+            <input id="t-titulo" placeholder="Titulo" style="flex:1;min-width:140px"/>
+            <input id="t-resp"   placeholder="Responsavel"/>
+            <select id="t-prio">
+              <option value="alta">alta</option>
+              <option value="media" selected>media</option>
+              <option value="baixa">baixa</option>
+            </select>
+            <button class="btn btn-primary" onclick="criarTarefa()">+ criar</button>
+          </div>
+        </div>
+        <div class="kanban">
+          <div class="k-col k-todo">
+            <div class="k-col-hdr"><span>A Fazer</span><span id="cnt-todo">0</span></div>
+            <div id="col-todo"></div>
+          </div>
+          <div class="k-col k-doing">
+            <div class="k-col-hdr"><span>Em Andamento</span><span id="cnt-doing">0</span></div>
+            <div id="col-doing"></div>
+          </div>
+          <div class="k-col k-done">
+            <div class="k-col-hdr"><span>Concluido</span><span id="cnt-done">0</span></div>
+            <div id="col-done"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAMADOS -->
+      <div id="aba-chamados" style="display:none">
+        <div class="card">
+          <div class="card-title">Abrir Chamado</div>
+          <div class="row">
+            <input id="c-titulo" placeholder="Titulo" style="flex:1;min-width:160px"/>
+            <select id="c-prio">
+              <option value="alta">alta</option>
+              <option value="media" selected>media</option>
+              <option value="baixa">baixa</option>
+            </select>
+          </div>
+          <div class="row">
+            <input id="c-desc" placeholder="Descricao" style="flex:1"/>
+            <button class="btn btn-primary" onclick="criarChamado()">+ abrir</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Chamados</div>
+          <table>
+            <thead><tr><th>#</th><th>Titulo</th><th>Prioridade</th><th>Status</th><th>Solicitante</th><th>Acao</th></tr></thead>
+            <tbody id="tbody-chamados"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PEDIDOS -->
+      <div id="aba-pedidos" style="display:none">
+        <div class="card">
+          <div class="card-title">Novo Pedido</div>
+          <div class="row">
+            <input id="p-cliente" placeholder="Cliente" style="flex:1"/>
+            <input id="p-produto" placeholder="Produto" style="flex:1"/>
+            <input id="p-qtd"   type="number" placeholder="Qtd"   style="width:70px" value="1"/>
+            <input id="p-valor" type="number" placeholder="Valor" style="width:90px"/>
+            <button class="btn btn-primary" onclick="criarPedido()">+ criar</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Pedidos</div>
+          <table>
+            <thead><tr><th>ID</th><th>Cliente</th><th>Produto</th><th>Qtd</th><th>Valor</th><th>Status</th><th>Acao</th></tr></thead>
+            <tbody id="tbody-pedidos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CHAT -->
+      <div id="aba-chat" style="display:none">
+        <div class="card" style="display:flex;flex-direction:column;height:500px;padding:0">
+          <div style="padding:12px 16px;border-bottom:1px solid #2a2a2a;font-size:11px;color:#555;text-transform:uppercase;letter-spacing:.5px">Chat Interno — geral</div>
+          <div id="chat-msgs" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px"></div>
+          <div style="display:flex;gap:6px;padding:10px;border-top:1px solid #2a2a2a">
+            <input id="chat-txt" placeholder="mensagem..." style="flex:1" onkeydown="if(event.key==='Enter')enviarMsg()"/>
+            <button class="btn btn-primary btn-sm" onclick="enviarMsg()">enviar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- VENDAS -->
+      <div id="aba-vendas" style="display:none">
+        <div class="card">
+          <div class="card-title">Registrar Venda</div>
+          <div class="row">
+            <input id="v-desc"  placeholder="Descricao" style="flex:1;min-width:160px"/>
+            <input id="v-valor" type="number" placeholder="Valor (R$)" style="width:130px"/>
+            <button class="btn btn-primary" onclick="adicionarVenda()">+ adicionar</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Vendas Registradas</div>
+          <div id="vendas-total" style="font-size:12px;color:#555;margin-bottom:10px"></div>
+          <table>
+            <thead><tr><th>#</th><th>Descricao</th><th>Valor</th><th>Responsavel</th><th>Data</th><th>Hora</th><th>Acao</th></tr></thead>
+            <tbody id="tbody-vendas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- LOGS -->
+      <div id="aba-logs" style="display:none">
+        <div class="card">
+          <div class="card-title">Logs de Conexao e Acoes</div>
+          <div id="log-list" style="max-height:500px;overflow-y:auto"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
